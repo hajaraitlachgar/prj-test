@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+
+:root {
+  --purple: #713cff;
+  --pink: #d43df2;
+  --ink: #17152e;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: 'Poppins', Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 0 3%, transparent 25%),
+    radial-gradient(circle at 85% 80%, #d8caff 0 2%, transparent 26%),
+    linear-gradient(135deg, #f7f5ff, #e9e3ff 52%, #fdf7ff);
+}
+
+.stage {
+  width: min(92vw, 520px);
+  perspective: 1100px;
+  z-index: 2;
+}
+
+.profile-card {
+  position: relative;
+  padding: 105px 42px 36px; /* Padding augmenté pour faire de la place à l'avatar */
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 34px;
+  background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(250,247,255,.88));
+  box-shadow:
+    0 28px 65px rgba(91, 56, 190, .20),
+    0 8px 18px rgba(91, 56, 190, .12),
+    inset 0 0 0 7px rgba(137, 104, 255, .08);
+  transform-style: preserve-3d;
+  animation: cardFloat 5s ease-in-out infinite;
+}
+
+.profile-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px solid rgba(132, 100, 255, .22);
+  border-radius: 26px;
+  pointer-events: none;
+}
+
+/* =========================================
+   NOUVEL AVATAR (Personnage 3D)
+   ========================================= */
+.avatar-container {
+  position: absolute;
+  top: -75px;
+  left: 50%;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #1a0b2e; /* Fond sombre pour rappeler le néon */
+  border: 4px solid #ffffff;
+  box-shadow: 
+    0 18px 28px rgba(107, 56, 221, .35), 
+    inset 0 0 20px rgba(100, 200, 255, 0.5);
+  transform: translateX(-50%) translateZ(55px);
+  animation: avatarBob 4s ease-in-out infinite;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%; /* Centre le visage du personnage */
+  display: block;
+}
+
+/* Animation flottante de l'avatar */
+@keyframes avatarBob {
+  0%, 100% { transform: translateX(-50%) translateY(0) translateZ(55px) rotate(0deg); }
+  50% { transform: translateX(-50%) translateY(-8px) translateZ(70px) rotate(2deg); }
+}
+
+/* =========================================
+   RESTE DU DESIGN (QR Code, textes, boutons)
+   ========================================= */
+.scan-frame {
+  width: min(100%, 310px);
+  margin: 0 auto 28px;
+  padding: 15px;
+  position: relative;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 12px 28px rgba(70, 48, 150, .12);
+  transform: translateZ(28px);
+}
+
+.qr-code {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.corner {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border-color: #7650ff;
+  border-style: solid;
+}
+.corner-tl { top: -9px; left: -9px; border-width: 5px 0 0 5px; border-radius: 14px 0 0; }
+.corner-tr { top: -9px; right: -9px; border-width: 5px 5px 0 0; border-radius: 0 14px 0 0; }
+.corner-bl { bottom: -9px; left: -9px; border-width: 0 0 5px 5px; border-radius: 0 0 0 14px; }
+.corner-br { bottom: -9px; right: -9px; border-width: 0 5px 5px 0; border-radius: 0 0 14px; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -.8px;
+}
+h1 strong { color: #623be8; }
+.crown { display: inline-block; animation: crownWiggle 2.5s ease-in-out infinite; }
+
+.separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 17px 0 12px;
+  color: #8a54ff;
+}
+.separator span { height: 2px; width: 31%; background: linear-gradient(90deg, transparent, #a67aff); }
+.separator span:last-child { transform: rotate(180deg); }
+.separator b { font-size: 22px; }
+
+.subtitle {
+  margin: 0 0 22px;
+  color: #625b85;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.username {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 82%;
+  padding: 14px 22px;
+  border-radius: 40px;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  background: linear-gradient(100deg, #653cf2, #bd35d7);
+  box-shadow: 0 10px 22px rgba(119, 54, 220, .28), inset 0 1px 2px #ffffff88;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.username:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 16px 28px rgba(119, 54, 220, .38);
+}
+.mini-instagram {
+  width: 25px;
+  height: 25px;
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 8px;
+}
+.mini-instagram span {
+  width: 11px;
+  height: 11px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+.hint { margin: 15px 0 0; color: #aaa1c8; font-size: 12px; }
+
+/* Décorations de fond */
+.decor { position: fixed; pointer-events: none; }
+.dots {
+  width: 90px;
+  height: 90px;
+  opacity: .65;
+  background-image: radial-gradient(#8d6cff 3px, transparent 3.5px);
+  background-size: 20px 20px;
+}
+.dots-left { top: 8%; left: 7%; }
+.dots-right { right: 7%; bottom: 8%; }
+.ring {
+  width: 270px;
+  height: 270px;
+  border: 1px solid rgba(130, 91, 255, .18);
+  border-radius: 50%;
+  box-shadow: 0 0 35px rgba(153, 112, 255, .10);
+}
+.ring-one { left: -130px; bottom: -120px; }
+.ring-two { right: -130px; top: -120px; }
+.sparkle { position: fixed; color: #8a55ff; font-size: 48px; animation: twinkle 3s ease-in-out infinite; }
+.sparkle-one { top: 24%; right: 17%; }
+.sparkle-two { bottom: 22%; left: 16%; animation-delay: 1.2s; }
+
+/* Animations globales */
+@keyframes cardFloat {
+  0%, 100% { transform: rotateX(2deg) rotateY(-2deg) translateY(0); }
+  50% { transform: rotateX(-1deg) rotateY(2deg) translateY(-12px); }
+}
+@keyframes crownWiggle {
+  0%, 100% { transform: rotate(0); }
+  35% { transform: rotate(12deg); }
+  70% { transform: rotate(-10deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .35; transform: scale(.8) rotate(0); }
+  50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+}
+
+/* Responsive Mobile */
+@media (max-width: 480px) {
+  .profile-card { padding: 95px 25px 28px; }
+  .avatar-container { width: 110px; height: 110px; top: -60px; }
+  .scan-frame { width: min(100%, 270px); }
+  .subtitle { font-size: 17px; }
+  .username { font-size: 15px; min-width: 95%; }
+  .sparkle-one { right: 5%; }
+  .sparkle-two { left: 5%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
